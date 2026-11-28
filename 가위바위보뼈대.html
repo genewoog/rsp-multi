@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가위바위보 멀티플레이</title>
+</head>
+<body>
+  <header>
+    <h1>가위바위보 멀티플레이</h1>
+    <p>서버를 만들고 친구를 초대해 토너먼트나 오더제로 승부하세요.</p>
+  </header>
+
+  <main>
+    <section aria-label="방 만들기">
+      <h2>방 만들기</h2>
+      <form id="create-room-form">
+        <label for="host-nickname">닉네임</label>
+        <input id="host-nickname" name="nickname" type="text" placeholder="닉네임 입력" required />
+
+        <label for="game-mode">게임 방식</label>
+        <select id="game-mode" name="mode">
+          <option value="tournament">토너먼트</option>
+          <option value="order">오더제</option>
+        </select>
+
+        <button type="submit">서버 생성하기</button>
+      </form>
+    </section>
+
+    <section aria-label="방 참여하기">
+      <h2>방 참여하기</h2>
+      <form id="join-room-form">
+        <label for="guest-nickname">닉네임</label>
+        <input id="guest-nickname" name="nickname" type="text" placeholder="닉네임 입력" required />
+
+        <label for="room-code">방 코드</label>
+        <input id="room-code" name="roomCode" type="text" placeholder="방 코드 입력" required />
+
+        <button type="submit">입장하기</button>
+      </form>
+    </section>
+
+    <section aria-label="게임 규칙 안내">
+      <h2>게임 방식 안내</h2>
+      <ul>
+        <li><strong>토너먼트:</strong> 대진표에 따라 1:1 승부를 펼쳐 최종 우승자를 가립니다.</li>
+        <li><strong>오더제:</strong> 정해진 출전 순서에 맞춰 라운드별로 맞붙어 승패를 결정합니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>가위바위보 멀티플레이 프로토타입</p>
+  </footer>
+</body>
+</html>
