@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>가위바위보 멀티플레이</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
@@ -44,14 +45,18 @@
     <section aria-label="게임 규칙 안내">
       <h2>게임 방식 안내</h2>
       <ul>
-        <li><strong>토너먼트:</strong> 대진표에 따라 1:1 승부를 펼쳐 최종 우승자를 가립니다.</li>
-        <li><strong>오더제:</strong> 정해진 출전 순서에 맞춰 라운드별로 맞붙어 승패를 결정합니다.</li>
+        <li data-mode="tournament"><strong>토너먼트:</strong> 대진표에 따라 1:1 승부를 펼쳐 최종 우승자를 가립니다.</li>
+        <li data-mode="order"><strong>오더제:</strong> 정해진 출전 순서에 맞춰 라운드별로 맞붙어 승패를 결정합니다.</li>
       </ul>
     </section>
+
+    <div id="status-message" role="status" aria-live="polite"></div>
   </main>
 
   <footer>
     <p>가위바위보 멀티플레이 프로토타입</p>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
