@@ -4,59 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>가위바위보 멀티플레이</title>
-  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
+  <!-- Streamlit이 이 헤더를 읽어 앱 상단에 표시합니다. -->
+  <header class="app-header">
+    <div class="eyebrow">MULTIPLAYER LOBBY</div>
     <h1>가위바위보 멀티플레이</h1>
-    <p>서버를 만들고 친구를 초대해 토너먼트나 오더제로 승부하세요.</p>
+    <p>방을 만들고, 초대 코드 또는 방 검색으로 친구들과 접속하세요.</p>
   </header>
-
   <main>
-    <section aria-label="방 만들기">
-      <h2>방 만들기</h2>
-      <form id="create-room-form">
-        <label for="host-nickname">닉네임</label>
-        <input id="host-nickname" name="nickname" type="text" placeholder="닉네임 입력" required />
-
-        <label for="game-mode">게임 방식</label>
-        <select id="game-mode" name="mode">
-          <option value="tournament">토너먼트</option>
-          <option value="order">오더제</option>
-        </select>
-
-        <button type="submit">서버 생성하기</button>
-      </form>
-    </section>
-
-    <section aria-label="방 참여하기">
-      <h2>방 참여하기</h2>
-      <form id="join-room-form">
-        <label for="guest-nickname">닉네임</label>
-        <input id="guest-nickname" name="nickname" type="text" placeholder="닉네임 입력" required />
-
-        <label for="room-code">방 코드</label>
-        <input id="room-code" name="roomCode" type="text" placeholder="방 코드 입력" required />
-
-        <button type="submit">입장하기</button>
-      </form>
-    </section>
-
-    <section aria-label="게임 규칙 안내">
-      <h2>게임 방식 안내</h2>
+    <section aria-label="방 기능 안내">
+      <h2>로비 기능</h2>
       <ul>
-        <li data-mode="tournament"><strong>토너먼트:</strong> 대진표에 따라 1:1 승부를 펼쳐 최종 우승자를 가립니다.</li>
-        <li data-mode="order"><strong>오더제:</strong> 정해진 출전 순서에 맞춰 라운드별로 맞붙어 승패를 결정합니다.</li>
+        <li><strong>방 만들기</strong> — 닉네임과 게임 방식을 선택해 새 방을 만듭니다.</li>
+        <li><strong>코드 접속</strong> — 전달받은 6자리 초대 코드로 입장합니다.</li>
+        <li><strong>방 검색</strong> — 공개된 방을 찾아 이름, 방장 또는 코드로 검색합니다.</li>
       </ul>
     </section>
-
-    <div id="status-message" role="status" aria-live="polite"></div>
   </main>
-
-  <footer>
-    <p>가위바위보 멀티플레이 프로토타입</p>
-  </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>
