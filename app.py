@@ -71,6 +71,17 @@ def init_db() -> None:
         if "last_seen" not in participant_columns:
             conn.execute("ALTER TABLE participants ADD COLUMN last_seen TEXT NOT NULL DEFAULT ''")
 
+        # 이전 버전에서 만들어진 참가자에게 복귀용 식별 토큰을 부여합니다.
+        # 기존 행들의 빈 토큰을 먼저 채운 뒤 UNIQUE 인덱스를 생성해야 마이그레이션이 안전합니다.
+        old_rows = conn.execute(
+            "SELECT id FROM participants WHERE token = '' OR last_seen = ''"
+        ).fetchall()
+        for row in old_rows:
+            conn.execute(
+                "UPDATE participants SET token = ?, last_seen = ? WHERE id = ?",
+                (secrets.token_urlsafe(24), now, row["id"]),
+            )
+
         conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_participant_token ON participants(token)"
         )
@@ -81,16 +92,6 @@ def init_db() -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_rooms_open_activity ON rooms(is_open, last_activity)"
         )
-
-        # 이전 버전에서 만들어진 참가자에게 복귀용 식별 토큰을 부여합니다.
-        old_rows = conn.execute(
-            "SELECT id FROM participants WHERE token = '' OR last_seen = ''"
-        ).fetchall()
-        for row in old_rows:
-            conn.execute(
-                "UPDATE participants SET token = ?, last_seen = ? WHERE id = ?",
-                (secrets.token_urlsafe(24), now, row["id"]),
-            )
 
         # 이전 버전의 방에는 방장 토큰이 없으므로 첫 참가자를 방장으로 지정합니다.
         old_rooms = conn.execute(
@@ -411,6 +412,8 @@ def live_room_panel(code: str, token: str) -> None:
         f"{MODE_LABELS[room['mode']]} · 방 코드 {code} · "
         f"접속자 {len(participants)} / {MAX_PLAYERS}명"
     )
+    st.markdown("**초대 코드**")
+    st.code(code, language=None)
     if is_host:
         st.success("당신은 현재 방장입니다.")
     else:
